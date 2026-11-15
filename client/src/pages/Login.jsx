@@ -11,8 +11,7 @@ export default function Login() {
   
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  
+  const [error, setError] = useState(''); 
   const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
