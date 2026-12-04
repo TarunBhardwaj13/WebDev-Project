@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const { protect, allowRoles } = require("../middleware/authMiddleware");
+const { discoverUsers, sendConnectionRequest, getMyConnections, getMyRequests, respondToConnection } = require("../controllers/connectionController");
+router.use(protect, allowRoles("student", "teacher", "professor"));
+router.get("/discover", discoverUsers);
+router.get("/requests", getMyRequests);
+router.get("/", getMyConnections);
+router.post("/request", sendConnectionRequest);
+router.patch("/requests/:id", respondToConnection);
+module.exports = router;
